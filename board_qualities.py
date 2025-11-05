@@ -1,4 +1,16 @@
-legal_moves = {1: [2,6,26],
+"""
+Board topology and movement rules for Tessella.
+
+This module defines the structure of the Tessella game board including:
+- Valid adjacencies for piece movement
+- Attack paths for capture mechanics
+- Position-to-path mappings for efficient capture detection
+"""
+
+from typing import Dict, List
+
+# Adjacency list: for each position, list all positions that share an edge
+LEGAL_MOVES: Dict[int, List[int]] = {1: [2, 6, 26],
                2: [1,3,7,26,27],
                3: [2,4,8,27,28],
                4: [3,5,9,28,29],
@@ -38,10 +50,17 @@ legal_moves = {1: [2,6,26],
                38: [16,17,21,22],
                39: [17,18,22,23],
                40: [18,19,23,24],
-               41: [19,20,24,25]
+               41: [19, 20, 24, 25]
                }
 
-attack_paths = [[1,2,3,4,5], #0
+# All straight lines (rows, columns, diagonals) where captures can occur
+# Lines 0-4: Horizontal rows of octagons
+# Lines 5-9: Vertical columns of octagons
+# Lines 10-23: Various diagonals mixing octagons and squares
+# Lines 24-27: Rows of squares only
+# Lines 28-31: Columns of squares only
+
+ATTACK_PATHS: List[List[int]] = [[1, 2, 3, 4, 5],  # 0
                 [6,7,8,9,10], #1
                 [11,12,13,14,15], #2
                 [16,17,18,19,20], #3
@@ -72,10 +91,13 @@ attack_paths = [[1,2,3,4,5], #0
                 [26,30,34,38], #28
                 [27,31,35,39], #29
                 [28,32,36,40], #30
-                [29,33,37,41] #31
+                [29, 33, 37, 41]  # 31
                 ]
 
-positions_to_paths = {1: [0, 5, 20],
+# Reverse mapping: for each position, list all attack paths it belongs to
+# This enables efficient lookup when checking for capture opportunities
+
+POSITIONS_TO_PATHS: Dict[int, List[int]] = {1: [0, 5, 20],
                       2: [0, 6, 10, 21],
                       3: [0, 7, 11, 22],
                       4: [0, 8, 12, 23],
@@ -117,6 +139,16 @@ positions_to_paths = {1: [0, 5, 20],
                       40: [15, 19, 27, 30],
                       41: [16, 20, 27, 31]}
 
-order_of_cells = [25,20,41,24,15,37,19,40,23,10,33,14,36,18,39,22,
-                  5,29,9,32,13,35,17,38,21,
-                  4,28,8,31,12,34,16,3,27,7,30,11,2,26,6,1]
+# Order of cells for board display (from center outward)
+ORDER_OF_CELLS: List[int] = [
+    25, 20, 41, 24, 15, 37, 19, 40, 23, 10, 33, 14, 36, 18, 39, 22,
+    5, 29, 9, 32, 13, 35, 17, 38, 21,
+    4, 28, 8, 31, 12, 34, 16, 3, 27, 7, 30, 11, 2, 26, 6, 1
+]
+
+
+# Backward compatibility aliases (deprecated - use capitalized versions)
+legal_moves = LEGAL_MOVES
+attack_paths = ATTACK_PATHS
+positions_to_paths = POSITIONS_TO_PATHS
+order_of_cells = ORDER_OF_CELLS

@@ -1,0 +1,11 @@
+# Minimal requirements for Tessella board game
+# These are the only packages actually used by the game
+
+# For AI move evaluation (neural network)
+scikit-learn>=0.22.1,<2.0.0
+
+# For serializing the neural network model
+dill>=0.3.7
+
+# NumPy is required by scikit-learn and used in AI
+numpy>=1.18.1,<2.0.0
